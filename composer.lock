@@ -1119,16 +1119,16 @@
         },
         {
             "name": "paragonie/constant_time_encoding",
-            "version": "v3.1.4",
+            "version": "v3.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/paragonie/constant_time_encoding.git",
-                "reference": "5efef6e6cb43e088ccab7d0c1e2f2ab25b9e8b54"
+                "reference": "ceed38ba49d98b85808edfc4f04750ff61eb9739"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paragonie/constant_time_encoding/zipball/5efef6e6cb43e088ccab7d0c1e2f2ab25b9e8b54",
-                "reference": "5efef6e6cb43e088ccab7d0c1e2f2ab25b9e8b54",
+                "url": "https://api.github.com/repos/paragonie/constant_time_encoding/zipball/ceed38ba49d98b85808edfc4f04750ff61eb9739",
+                "reference": "ceed38ba49d98b85808edfc4f04750ff61eb9739",
                 "shasum": ""
             },
             "require": {
@@ -1184,20 +1184,20 @@
                 "issues": "https://github.com/paragonie/constant_time_encoding/issues",
                 "source": "https://github.com/paragonie/constant_time_encoding"
             },
-            "time": "2026-11-06T20:31:19+00:00"
+            "time": "2026-11-18T13:55:22+00:00"
         },
         {
             "name": "paragonie/halite",
-            "version": "v5.1.5",
+            "version": "v5.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/paragonie/halite.git",
-                "reference": "aa28beef75a09ed8b7ca87d758ba4916753646a6"
+                "reference": "00ce1be57a7ac6ee8535b9f4672f57aa43c5691d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paragonie/halite/zipball/aa28beef75a09ed8b7ca87d758ba4916753646a6",
-                "reference": "aa28beef75a09ed8b7ca87d758ba4916753646a6",
+                "url": "https://api.github.com/repos/paragonie/halite/zipball/00ce1be57a7ac6ee8535b9f4672f57aa43c5691d",
+                "reference": "00ce1be57a7ac6ee8535b9f4672f57aa43c5691d",
                 "shasum": ""
             },
             "require": {
@@ -1254,9 +1254,9 @@
             "support": {
                 "docs": "https://github.com/paragonie/halite/tree/master/doc",
                 "issues": "https://github.com/paragonie/halite/issues",
-                "source": "https://github.com/paragonie/halite/tree/v5.1.5"
+                "source": "https://github.com/paragonie/halite/tree/v5.2.0"
             },
-            "time": "2026-11-06T19:23:08+00:00"
+            "time": "2026-11-27T02:03:23+00:00"
         },
         {
             "name": "paragonie/hidden-string",
