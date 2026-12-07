@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "63255377b472bdb38f63e616917ed68c",
+    "content-hash": "4fe14f2838230a1b589dc94088295d32",
     "packages": [
         {
             "name": "doctrine/collections",
@@ -5045,16 +5045,16 @@
         },
         {
             "name": "igor-php/igor-php",
-            "version": "v0.11.0",
+            "version": "v0.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/igor-php/igor-php.git",
-                "reference": "0ce6295d7c3546e7b8d8146a60f3ddff7a1d38a7"
+                "reference": "556d4a041fc9e016118a6c8f2ac3f9ab5d25c3be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/igor-php/igor-php/zipball/0ce6295d7c3546e7b8d8146a60f3ddff7a1d38a7",
-                "reference": "0ce6295d7c3546e7b8d8146a60f3ddff7a1d38a7",
+                "url": "https://api.github.com/repos/igor-php/igor-php/zipball/556d4a041fc9e016118a6c8f2ac3f9ab5d25c3be",
+                "reference": "556d4a041fc9e016118a6c8f2ac3f9ab5d25c3be",
                 "shasum": ""
             },
             "require": {
@@ -5088,6 +5088,7 @@
                 }
             ],
             "description": "The faithful assistant for your FrankenPHP Workers: finds the state that leaks between requests in Symfony and Laravel Octane apps, from the CLI, PhpStorm, Claude Code or any MCP client.",
+            "homepage": "https://igor-php.dev",
             "keywords": [
                 "frankenphp",
                 "laravel",
@@ -5095,15 +5096,16 @@
                 "mcp",
                 "memory-leak",
                 "octane",
-                "static-analysis",
+                "static analysis",
                 "symfony",
                 "worker"
             ],
             "support": {
+                "docs": "https://igor-php.dev",
                 "issues": "https://github.com/igor-php/igor-php/issues",
-                "source": "https://github.com/igor-php/igor-php/tree/v0.11.0"
+                "source": "https://github.com/igor-php/igor-php"
             },
-            "time": "2026-11-14T15:18:44+00:00"
+            "time": "2026-12-02T11:13:07+00:00"
         },
         {
             "name": "myclabs/deep-copy",
