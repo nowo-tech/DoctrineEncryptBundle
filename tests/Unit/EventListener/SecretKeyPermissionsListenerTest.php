@@ -43,18 +43,18 @@ final class SecretKeyPermissionsListenerTest extends TestCase
         $listener->onConsoleCommand();
         clearstatcache();
         self::assertDirectoryExists($dir);
-        self::assertSame(0o770, fileperms($dir) & 0o777);
+        self::assertSame(0o770, $this->mode($dir));
 
         file_put_contents($dir . '/.Halite.default.key', 'k');
         chmod($dir . '/.Halite.default.key', 0o644);
         $listener->onConsoleCommand();
         clearstatcache();
-        self::assertSame(0o600, fileperms($dir . '/.Halite.default.key') & 0o777);
+        self::assertSame(0o600, $this->mode($dir . '/.Halite.default.key'));
 
         chmod($dir . '/.Halite.default.key', 0o644);
         $listener->onConsoleCommand();
         clearstatcache();
-        self::assertSame(0o600, fileperms($dir . '/.Halite.default.key') & 0o777);
+        self::assertSame(0o600, $this->mode($dir . '/.Halite.default.key'));
     }
 
     public function testHttpChecksAreThrottledPerWorker(): void
@@ -68,18 +68,18 @@ final class SecretKeyPermissionsListenerTest extends TestCase
         $listener = $this->listener(['default' => $key]);
         $listener->onKernelRequest($this->requestEvent());
         clearstatcache();
-        self::assertSame(0o600, fileperms($key) & 0o777);
+        self::assertSame(0o600, $this->mode($key));
 
         // Second request within the interval: no filesystem work.
         chmod($key, 0o644);
         $listener->onKernelRequest($this->requestEvent());
         clearstatcache();
-        self::assertSame(0o644, fileperms($key) & 0o777);
+        self::assertSame(0o644, $this->mode($key));
 
         // Console always checks.
         $listener->onConsoleCommand();
         clearstatcache();
-        self::assertSame(0o600, fileperms($key) & 0o777);
+        self::assertSame(0o600, $this->mode($key));
     }
 
     public function testZeroIntervalChecksEveryMainRequestWithCustomModes(): void
@@ -90,13 +90,13 @@ final class SecretKeyPermissionsListenerTest extends TestCase
         $listener = new SecretKeyPermissionsListener(['default' => ['path' => $key, 'encryptor_class' => 'Halite']], 0o700, 0o640, 0);
         $listener->onKernelRequest($this->requestEvent());
         clearstatcache();
-        self::assertSame(0o700, fileperms($dir) & 0o777);
+        self::assertSame(0o700, $this->mode($dir));
 
         file_put_contents($key, 'k');
         chmod($key, 0o666);
         $listener->onKernelRequest($this->requestEvent());
         clearstatcache();
-        self::assertSame(0o640, fileperms($key) & 0o777);
+        self::assertSame(0o640, $this->mode($key));
     }
 
     public function testSubRequestIsIgnored(): void
@@ -124,5 +124,15 @@ final class SecretKeyPermissionsListenerTest extends TestCase
     private function requestEvent(int $type = HttpKernelInterface::MAIN_REQUEST): RequestEvent
     {
         return new RequestEvent($this->createStub(HttpKernelInterface::class), new Request(), $type);
+    }
+
+    /**
+     * Permission bits of a path, read through a helper so that static analysis does not model the preceding chmod().
+     */
+    private function mode(string $path): int
+    {
+        clearstatcache(true, $path);
+
+        return (int) fileperms($path) & 0o777;
     }
 }

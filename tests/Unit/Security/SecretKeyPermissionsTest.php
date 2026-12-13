@@ -31,7 +31,7 @@ final class SecretKeyPermissionsTest extends TestCase
 
         clearstatcache();
         self::assertDirectoryExists($dir);
-        self::assertSame(0o770, fileperms($dir) & 0o777);
+        self::assertSame(0o770, $this->mode($dir));
     }
 
     public function testEnsureDirectoryHonoursCustomModeAndLeavesExistingDirectoriesAlone(): void
@@ -39,12 +39,12 @@ final class SecretKeyPermissionsTest extends TestCase
         $dir = $this->root . '/keys';
         SecretKeyPermissions::ensureDirectory($dir, 0o700);
         clearstatcache();
-        self::assertSame(0o700, fileperms($dir) & 0o777);
+        self::assertSame(0o700, $this->mode($dir));
 
         chmod($dir, 0o755);
         SecretKeyPermissions::ensureDirectory($dir, 0o700);
         clearstatcache();
-        self::assertSame(0o755, fileperms($dir) & 0o777);
+        self::assertSame(0o755, $this->mode($dir));
 
         SecretKeyPermissions::ensureDirectory('');
     }
@@ -69,17 +69,27 @@ final class SecretKeyPermissionsTest extends TestCase
 
         self::assertTrue(SecretKeyPermissions::hardenFile($key));
         clearstatcache();
-        self::assertSame(0o600, fileperms($key) & 0o777);
+        self::assertSame(0o600, $this->mode($key));
 
         // Already correct: no-op, still true.
         self::assertTrue(SecretKeyPermissions::hardenFile($key));
 
         self::assertTrue(SecretKeyPermissions::hardenFile($key, 0o640));
         clearstatcache();
-        self::assertSame(0o640, fileperms($key) & 0o777);
+        self::assertSame(0o640, $this->mode($key));
 
         self::assertFalse(SecretKeyPermissions::hardenFile($this->root . '/missing.key'));
         self::assertFalse(SecretKeyPermissions::hardenFile($this->root));
         self::assertFalse(SecretKeyPermissions::hardenFile(''));
+    }
+
+    /**
+     * Permission bits of a path, read through a helper so that static analysis does not model the preceding chmod().
+     */
+    private function mode(string $path): int
+    {
+        clearstatcache(true, $path);
+
+        return (int) fileperms($path) & 0o777;
     }
 }
