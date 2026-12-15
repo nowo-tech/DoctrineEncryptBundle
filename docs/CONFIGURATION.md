@@ -16,6 +16,7 @@ The bundle is configured under the root key `nowo_doctrine_encrypt`. The only su
 - [generate_missing_key (missing key files)](#generate_missing_key-missing-key-files)
 - [on_decrypt_failure](#on_decrypt_failure)
 - [secret_permissions (key file hardening)](#secret_permissions-key-file-hardening)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 - [Loading configuration](#loading-configuration)
 - [SecretType form options](#secrettype-form-options)
 
@@ -202,6 +203,23 @@ nowo_doctrine_encrypt:
 ```
 
 Modes accept octal strings (`'0770'`, `'0o770'`, `'770'`) or integers (`0o770` in PHP config). If a missing key directory cannot be created, a `RuntimeException` is thrown (console and HTTP). Recommended layout: `secret_directory_path: '%kernel.project_dir%/var/secrets'` (outside the web root, ignored by Git).
+
+## Runtime settings (REQ-RUNTIME-004)
+
+Runtime settings: none DB-capable; all env-only because every option is a key or key-file setting, a security control,
+compile-time wiring, or a console default. The bundle encrypts the database, so nothing that decides how it encrypts or
+which keys it uses can be read from that database. The bundle owns no runtime-setting variable and consumes no
+`nowo-tech/runtime-setting-contract` variable.
+
+| Key | Type | Class | DB-capable | Why |
+|-----|------|-------|------------|-----|
+| `profiles.<alias>.encryptor_class`, `secret_directory_path`, `secret_key_filename`, `secret_key_env_var`, `default_profile` | string | root encryption key / bootstrap | no | Root keys and where they live; needed before any database read |
+| `generate_missing_key` | ?bool | security control | no | Whether a lost key volume may silently create a new key and orphan the data |
+| `on_decrypt_failure` | enum | security control | no | What a caller gets when decryption fails; a database value could turn `throw` into `keep` |
+| `secret_permissions.*` (`enabled`, `directory_mode`, `file_mode`, `http_check_interval`) | mixed | security control | no | Filesystem hardening of key files, applied outside the database |
+| `encrypted_fields`, `connections`, `property_access`, `dbal_types` | mixed | compile-time wiring | no | Which fields, connections and DBAL types the listener covers, fixed at container build |
+| `closed_manager_recovery.*` | mixed | compile-time wiring | no | Which entity managers the listener may reset (worker-mode safety), fixed at container build |
+| `batch_size` | int >= 1 | console default (resource limit) | no (owner question) | Default of the `doctrine:encrypt:database` and `doctrine:decrypt:database` commands, overridable per run with `batchSize`; kept env-only because the commands run on the database being re-encrypted |
 
 ## Loading configuration
 
