@@ -14,6 +14,7 @@
 - [Execution model assumed](#execution-model-assumed)
 - [Summary](#summary)
 - [Services reviewed](#services-reviewed)
+- [Kept-alive kernel test](#kept-alive-kernel-test)
 - [Findings](#findings)
   - [W-01 — Decryption cache keeps plaintext values and grows across requests (Medium)](#w-01--decryption-cache-keeps-plaintext-values-and-grows-across-requests-medium)
   - [W-02 — Failed flush leaves managed entities encrypted and the EntityManager closed (Medium)](#w-02--failed-flush-leaves-managed-entities-encrypted-and-the-entitymanager-closed-medium)

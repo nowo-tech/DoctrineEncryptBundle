@@ -7,12 +7,15 @@ RUN apk add --no-cache \
     bash \
     libzip-dev \
     icu-dev \
-    libsodium-dev
+    libsodium-dev \
+    postgresql-dev
 
 RUN docker-php-ext-install -j$(nproc) \
     zip \
     intl \
-    sodium
+    sodium \
+    pdo_mysql \
+    pdo_pgsql
 
 # PCOV for code coverage (faster than Xdebug)
 RUN apk add --no-cache $PHPIZE_DEPS \

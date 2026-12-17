@@ -16,6 +16,50 @@ services:
     networks:
       - doctrine-encrypt-bundle-network
 
+  # REQ-TEST-005: the servers of the `database` suite (profile `db`, started by `make test-with-db`; the same versions
+  # and credentials as the CI "Databases" job).
+  mysql:
+    image: mysql:8.4
+    profiles: ["db"]
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: dencrypt
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - doctrine-encrypt-bundle-network
+
+  mariadb:
+    image: mariadb:11.4
+    profiles: ["db"]
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: dencrypt
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - doctrine-encrypt-bundle-network
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["db"]
+    environment:
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: dencrypt
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - doctrine-encrypt-bundle-network
+
 volumes:
   composer-cache:
     driver: local

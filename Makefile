@@ -7,7 +7,7 @@ COMPOSE_BIN := $(shell docker compose version >/dev/null 2>&1 && echo "docker co
 COMPOSE     := $(COMPOSE_BIN) -f $(COMPOSE_FILE)
 SERVICE_PHP := php
 
-.PHONY: help up down down-dev build shell install update validate test test-coverage coverage-php-percent cs-check cs-fix qa clean ensure-up assets release-check release-check-demos demo-smoke composer-sync rector rector-dry phpstan igor check-no-cursor-coauthor check-open-prs check-no-raw-html-form strip-cursor-coauthor-from-history setup-hooks validate-translations test-e2e demo-screenshots
+.PHONY: help db-up test-with-db test-coverage-with-db up down down-dev build shell install update validate test test-coverage coverage-php-percent cs-check cs-fix qa clean ensure-up assets release-check release-check-demos demo-smoke composer-sync rector rector-dry phpstan igor check-no-cursor-coauthor check-open-prs check-no-raw-html-form strip-cursor-coauthor-from-history setup-hooks validate-translations test-e2e demo-screenshots
 
 help:
 	@echo "Doctrine Encrypt Bundle - Development Commands"
@@ -55,7 +55,7 @@ up:
 	@echo "Container ready!"
 
 down:
-	$(COMPOSE) down --remove-orphans
+	$(COMPOSE) --profile db down --remove-orphans
 
 down-dev: down
 
@@ -91,6 +91,23 @@ test: ensure-up
 test-coverage: ensure-up
 	$(COMPOSE) exec $(SERVICE_PHP) composer test-coverage | tee coverage-php.txt
 	./.scripts/php-coverage-percent.sh coverage-php.txt
+
+# REQ-TEST-005: the `database` suite (CleanChangeSet and ChunkLock races on real servers) against the mysql, mariadb and
+# postgres services of the root docker-compose.yml (profile `db`), like the CI "Databases" job; `make down` stops them.
+# Skipped tests fail the target.
+DE_DB_ENV := -e DE_MYSQL_URL=mysql://root:root@mysql:3306/dencrypt -e DE_MARIADB_URL=mysql://root:root@mariadb:3306/dencrypt -e DE_POSTGRES_URL=pgsql://postgres:root@postgres:5432/dencrypt
+
+# Builds the php image first (pdo_mysql / pdo_pgsql) so an older running container is replaced.
+db-up:
+	$(COMPOSE) build $(SERVICE_PHP)
+	$(COMPOSE) --profile db up -d --wait
+	$(COMPOSE) exec -T $(SERVICE_PHP) composer install --no-interaction
+
+test-with-db: db-up
+	$(COMPOSE) exec -T $(DE_DB_ENV) $(SERVICE_PHP) vendor/bin/phpunit --testsuite database --no-coverage --fail-on-skipped
+
+test-coverage-with-db: db-up
+	$(COMPOSE) exec -T $(DE_DB_ENV) $(SERVICE_PHP) vendor/bin/phpunit --testsuite database --fail-on-skipped --coverage-text
 
 cs-check: ensure-up
 	$(COMPOSE) exec $(SERVICE_PHP) composer cs-check
