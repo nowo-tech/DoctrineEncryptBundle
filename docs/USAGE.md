@@ -16,6 +16,7 @@
 - [Searching and performance](#searching-and-performance)
 - [Embedded entities](#embedded-entities)
 - [Using it from a DDD / hexagonal application](#using-it-from-a-ddd--hexagonal-application)
+  - [Ports for your own adapters](#ports-for-your-own-adapters)
   - [Where the coupling is](#where-the-coupling-is)
   - [Selecting fields in configuration (listener)](#selecting-fields-in-configuration-listener)
   - [Encrypted DBAL types](#encrypted-dbal-types)
