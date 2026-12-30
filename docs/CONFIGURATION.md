@@ -211,15 +211,23 @@ compile-time wiring, or a console default. The bundle encrypts the database, so 
 which keys it uses can be read from that database. The bundle owns no runtime-setting variable and consumes no
 `nowo-tech/runtime-setting-contract` variable.
 
-| Key | Type | Class | DB-capable | Why |
-|-----|------|-------|------------|-----|
-| `profiles.<alias>.encryptor_class`, `secret_directory_path`, `secret_key_filename`, `secret_key_env_var`, `default_profile` | string | root encryption key / bootstrap | no | Root keys and where they live; needed before any database read |
-| `generate_missing_key` | ?bool | security control | no | Whether a lost key volume may silently create a new key and orphan the data |
-| `on_decrypt_failure` | enum | security control | no | What a caller gets when decryption fails; a database value could turn `throw` into `keep` |
-| `secret_permissions.*` (`enabled`, `directory_mode`, `file_mode`, `http_check_interval`) | mixed | security control | no | Filesystem hardening of key files, applied outside the database |
-| `encrypted_fields`, `connections`, `property_access`, `dbal_types` | mixed | compile-time wiring | no | Which fields, connections and DBAL types the listener covers, fixed at container build |
-| `closed_manager_recovery.*` | mixed | compile-time wiring | no | Which entity managers the listener may reset (worker-mode safety), fixed at container build |
-| `batch_size` | int >= 1 | console default (resource limit) | no (owner question) | Default of the `doctrine:encrypt:database` and `doctrine:decrypt:database` commands, overridable per run with `batchSize`; kept env-only because the commands run on the database being re-encrypted |
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `profiles.<alias>.secret_key_env_var` | string\|null | `null` | **yes** | yes | **root encryption key** (the key itself, through `%env()%`); needed before any encrypted column can be read |
+| `profiles.<alias>.secret_directory_path`, `.secret_key_filename` | string / string\|null | `%kernel.project_dir%` / `null` (`.{encryptor_class}.{alias}.key`) | no (the path; the file holds the key) | yes | where the root key lives; needed before any encrypted column can be read |
+| `profiles.<alias>.encryptor_class` | string | `Halite` | no | yes | **security control** and compile-time wiring: the algorithm and the encryptor service of the profile |
+| `default_profile` | string | first profile name (`default` without profiles) | no | yes | selects the key used by `#[Encrypted]` without an alias; checked when the container is built |
+| `generate_missing_key` | bool\|null | `null` (= `kernel.debug`) | no | yes | **security control**: whether a lost key volume may silently create a new key and orphan the data |
+| `on_decrypt_failure` | enum | `keep` | no | yes | **security control**: what a caller gets when decryption fails; a database value could turn `throw` into `keep` |
+| `secret_permissions.enabled`, `.directory_mode`, `.file_mode`, `.http_check_interval` | bool / int / int / int (s) | `true` / `0770` / `0600` / `60` | no | yes | **security control**: file permissions of the key files, applied outside the database |
+| `encrypted_fields` | map | `[]` | no | yes | **security control** and compile-time wiring: which fields are encrypted besides `#[Encrypted]`; validated when the container is built |
+| `connections` | list | `[]` (every connection) | no | yes | compile-time wiring: which connections get the encrypt/decrypt listener |
+| `property_access` | enum | `auto` | no | yes | compile-time wiring: how the listener reads and writes the encrypted properties |
+| `dbal_types` | bool | `false` | no | yes | compile-time wiring: whether the encrypted DBAL types are registered |
+| `closed_manager_recovery.enabled`, `.entity_managers` | bool / list | `true` / `[]` | no | yes | compile-time wiring: whether the recovery listener exists and which entity managers it may reset (worker-mode safety) |
+| `batch_size` | int (≥ 1) | `5` | no | yes | resource limit: default of the `doctrine:encrypt:database` and `doctrine:decrypt:database` commands, overridable per run with the `batchSize` argument; those commands rewrite the database a stored value would be read from |
+
+The legacy keys `default_config` and `configs` map to `default_profile` and `profiles`.
 
 ## Loading configuration
 
