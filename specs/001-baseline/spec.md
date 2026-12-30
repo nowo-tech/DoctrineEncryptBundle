@@ -64,7 +64,7 @@ Areas introduced by releases after the baseline review; each requirement names t
 
 - **`Encrypted` attribute**: marks the entity property to encrypt, optionally naming the encryptor; the `Encrypted*Type` Doctrine types are the column-type alternative.
 - **Encryptor**: a named backend from the configuration, resolved by `EncryptorRegistry`.
-- **Key file**: the secret key that an encryptor reads.
+- **Secret key**: what an encryptor reads, either from a key file (`secret_directory_path`) or as the key content given in `secret_key_env_var` (for example `%env(APP_ENCRYPT_KEY)%`); a profile cannot set both.
 
 ## Assumptions
 
