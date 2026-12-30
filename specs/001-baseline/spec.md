@@ -6,7 +6,8 @@
 
 **Package**: `nowo-tech/doctrine-encrypt-bundle`  
 **Configuration root**: `doctrine_encrypt`  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Integrator specification**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md) (integrator docs: [installation](../../docs/INSTALLATION.md), [configuration](../../docs/CONFIGURATION.md), [usage](../../docs/USAGE.md))
 
 ---
 
@@ -58,6 +59,18 @@ Encrypt and decrypt Doctrine entity field values at rest using pluggable encrypt
 Areas introduced by releases after the baseline review; each requirement names the area and what its main source does (class docblock).
 
 - **FR-EXCEPTION-001** `src/Exception/`: A value carries the encryption marker but cannot be decrypted (wrong or rotated key, corrupted or foreign ciphertext); the listener cannot write a property (`PropertyWriteFailedException`, never carrying the value).
+
+## Key entities
+
+- **`Encrypted` attribute**: marks the entity property to encrypt, optionally naming the encryptor; the `Encrypted*Type` Doctrine types are the column-type alternative.
+- **Encryptor**: a named backend from the configuration, resolved by `EncryptorRegistry`.
+- **Secret key**: what an encryptor reads, either from a key file (`secret_directory_path`) or as the key content given in `secret_key_env_var` (for example `%env(APP_ENCRYPT_KEY)%`); a profile cannot set both.
+
+## Assumptions
+
+- The host application uses Doctrine ORM and DoctrineBundle, and sizes its columns for ciphertext.
+- The secret keys are provided, protected and backed up by the host application.
+- The library of the chosen encryptor is installed (Defuse is not installed by default).
 
 ## Success Criteria
 
