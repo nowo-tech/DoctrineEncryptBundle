@@ -5,7 +5,7 @@
 **Status**: Implemented (v2.8.0)  
 
 **Package**: `nowo-tech/doctrine-encrypt-bundle`  
-**Origin**: Symfony Beacon spec 137 (kit small extractions), FR-003 / KIT-SECRET-APPLIER  
+**Origin**: host application spec 137 (kit small extractions), FR-003 / KIT-SECRET-APPLIER  
 **Code inventory**: [`../001-baseline/code-inventory.md`](../001-baseline/code-inventory.md)
 
 ---
