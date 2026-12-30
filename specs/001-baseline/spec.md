@@ -42,13 +42,14 @@ Encrypt and decrypt Doctrine entity field values at rest using pluggable encrypt
 - **FR-CFG-001 / FR-CFG-002**: Configuration defines encryptor list, default encryptor, and secret references; extension wires subscriber and registry.
 - **FR-ATTR-001 / FR-ATTR-002**: `Encrypted` attribute (and legacy annotation) mark fields; `AttributeReader` discovers encrypted mappings.
 - **FR-ORM-001**: `DoctrineEncryptSubscriber` encrypts on flush and decrypts on load.
-- **FR-ENC-001–003**: Encryptor interface, registry, concrete backends, and util helpers.
+- **FR-ENC-001–003**: Encryptor interface and `EncryptorRegistry` (FR-ENC-001), concrete backends and `EncryptorRegistryInterface` (FR-ENC-002), and util helpers (FR-ENC-003).
 - **FR-TWIG-001**: `DecryptExtension` and `MaskExtension` for safe template output.
-- **FR-CLI-001–003**: Abstract command base plus encrypt/decrypt/status and key management commands.
+- **FR-CLI-001–003**: Abstract command base (FR-CLI-001), encrypt, decrypt and status database commands (FR-CLI-002) and key generation and rotation commands (FR-CLI-003).
 - **FR-SEC-001**: `SecretKeyPermissionsListener` + `SecretKeyPermissions` create missing key directories with `secret_permissions.directory_mode` (default `0770`, existing directories untouched) and enforce `file_mode` (default `0600`) on key files — every console command, at most once per `http_check_interval` per worker on HTTP main requests; key generation and rotation backups apply the same modes.
 - **FR-SEC-002**: `MaskUtil::secretHint()` / `|secret_hint` render a saved secret as `•••• last4` (null when empty, mask only when ≤ 2 × visible chars).
 - **FR-FORM-001–006**: "Leave blank to keep" secrets — `Form\SecretFieldApplier` and optional `Form\Type\SecretType`; see [spec 002](../002-secret-field-applier/spec.md).
 - **FR-DI-001**: `services.yml` wires public services documented in [`docs/USAGE.md`](../../docs/USAGE.md).
+- **FR-REPO-001**: `src/.gitignore` keeps IDE folders, Composer lock and vendor files and archives out of the repository.
 
 ---
 
